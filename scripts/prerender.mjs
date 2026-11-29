@@ -13,7 +13,7 @@ const ssrDir = join(root, '.ssr');
 
 const bundle = (await readdir(ssrDir)).find((f) => /^entry-server.m?js$/.test(f));
 if (!bundle) throw new Error('SSR bundle not found in .ssr/ (run the SSR build first)');
-const { render, routes, notFoundRoute, headHtml, SITE_URL } = await import(pathToFileURL(join(ssrDir, bundle)).href);
+const { render, routes, notFoundRoute, headHtml, SITE_URL, SITE_ENV, IS_LIVE } = await import(pathToFileURL(join(ssrDir, bundle)).href);
 
 const template = await readFile(join(dist, 'index.html'), 'utf8');
 
@@ -35,7 +35,7 @@ await writeFile(join(dist, '404.html'), page(notFoundRoute, '/404.html'));
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = routes
-  .filter((r) => !r.hidden)
+  .filter((r) => !r.hidden) // the same pages the /sitemap/ page lists
   .map(
     (r) => `  <url>
     <loc>${SITE_URL}${r.path}</loc>
@@ -49,7 +49,14 @@ await writeFile(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 );
-await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+// Live advertises the sitemap. Other copies still allow crawling (a Disallow would stop crawlers
+// from ever seeing their noindex) but never point at a sitemap.
+await writeFile(
+  join(dist, 'robots.txt'),
+  IS_LIVE
+    ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`
+    : `# This is the ${SITE_ENV} copy of SNAIRK, not the live site. Crawling is allowed so crawlers can\n# see that every page here sends noindex, nofollow. There is no sitemap to advertise.\nUser-agent: *\nAllow: /\n`,
+);
 
 await rm(ssrDir, { recursive: true, force: true });
-console.log(`Pre-rendered ${routes.length} routes + 404.html, sitemap.xml, robots.txt`);
+console.log(`Pre-rendered ${routes.length} routes + 404.html, sitemap.xml, robots.txt (${SITE_ENV})`);

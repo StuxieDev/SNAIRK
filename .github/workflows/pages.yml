@@ -24,6 +24,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          # Only the build of main that gets deployed is the live copy; pull request builds are
+          # 'test' (noindex, no sitemap in robots.txt). See src/config.js.
+          VITE_SITE_ENV: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'live' || 'test' }}
       - uses: actions/configure-pages@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3

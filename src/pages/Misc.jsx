@@ -1,21 +1,27 @@
 import { useEffect } from 'react';
 import DocPage from '../components/DocPage.jsx';
 import { Link, useRouter } from '../router.jsx';
-import { routes } from '../routes.js';
+import { sitemapGroups, sitemapPages } from '../routes.js';
 
 export function Sitemap() {
-  const pages = routes.filter((r) => !r.hidden);
   return (
     <DocPage title="Sitemap" lead="Every page on SNAIRK. There aren't many." crumbs={[['/', 'Home']]} current="Sitemap">
-      <ul className="sitemap-list">
-        {pages.map((p) => (
-          <li key={p.path}>
-            <Link href={p.path}>{p.label}</Link>
-            <small>{p.blurb}</small>
-          </li>
-        ))}
-      </ul>
-      <p style={{ marginTop: 24 }}>
+      {sitemapGroups.map(([id, heading]) => (
+        <section key={id} className="sitemap-group">
+          <h2>{heading}</h2>
+          <div className="hub">
+            {sitemapPages
+              .filter((p) => p.group === id)
+              .map((p) => (
+                <Link key={p.path} href={p.path}>
+                  <strong>{p.label}</strong>
+                  <span>{p.blurb}</span>
+                </Link>
+              ))}
+          </div>
+        </section>
+      ))}
+      <p style={{ marginTop: 32 }}>
         Looking for the machine-readable version? It&apos;s at <a href="/sitemap.xml">/sitemap.xml</a>.
       </p>
     </DocPage>

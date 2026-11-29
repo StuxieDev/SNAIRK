@@ -99,10 +99,7 @@ body{margin:0;background:#080808}
 .cl-list code,.cl-msg code,.doc code{font-family:'IBM Plex Mono',monospace;font-size:.88em;background:rgba(128,128,128,.14);border-radius:4px;padding:1px 5px}
 
 /* sitemap page */
-.sitemap-list{list-style:none;padding:0;display:grid;gap:10px}
-.sitemap-list li{margin:0}
-.sitemap-list a{font-weight:600}
-.sitemap-list small{display:block;color:var(--t3);font-size:13px}
+.sitemap-group .hub{margin-top:12px}
 
 /* ---- footer ---- */
 .foot-stux{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;margin:0 0 28px}

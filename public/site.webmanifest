@@ -3,7 +3,7 @@
   "short_name": "SNAIRK",
   "description": "Eight AIs. Zero useful answers. Infinite snairk.",
   "start_url": "/",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#080808",
   "background_color": "#080808",
   "icons": [
