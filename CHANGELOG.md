@@ -6,6 +6,21 @@ All notable changes to SNAIRK are documented here. The format is based on
 
 Since v26.10.23 this project uses [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release date, with `-1`, `-2`… for later releases the same day); earlier releases used Semantic Versioning.
 
+## v26.11.29
+
+### Added
+- The `/sitemap/` page now shows every page as cards in groups (SNAIRK, About, Boring Legal Stuff with its six pages), styled like the Boring Legal Stuff hub; each route in `src/routes.js` names its group, so the page, `sitemap.xml` and the router still share one list
+- An environment setting, `VITE_SITE_ENV`: only the live build of `main` advertises `sitemap.xml` in `robots.txt`; every other copy (local, pull request builds) still allows crawling but has no `Sitemap:` line and marks every page `noindex, nofollow`, and the dev server and `npm run preview` send an `X-Robots-Tag: noindex, nofollow` header
+- `tests/site.test.mjs`, which builds the site as the live copy and as a test copy and checks the sitemap page, `sitemap.xml`, `robots.txt`, noindex, the footer's Sitemap link, the icon tags on every page and that the icon files and manifest are served
+- Every page links the 32px and 192px icons too, with explicit sizes on the touch icon, and every icon link carries `?v=` with the release version so a new icon isn't stuck in caches
+- `dev-server.sh` / `dev-server.bat` take `--lan`, to open the dev site from a phone or another device on your network (it prints the addresses to use); without it the server listens on 127.0.0.1 only
+- A "Branches and going live" section in `CONTRIBUTING.md`: work and releases happen on `test`, then go `test` → `staging` → `main` through pull requests
+
+### Changed
+- `scripts/make-icons.mjs` now builds the whole icon set, `favicon.ico` (16, 32 and 48px), the touch icon on the solid dark background and the maskable icon included; the regenerated touch and maskable icons show the robot a little larger
+- The web app manifest opens SNAIRK as a standalone app from a home screen
+- `commit.sh` and `commit.bat` refuse to run on `main` or `staging`, and print the push and pull request commands for the branch they ran on
+
 ## v26.11.18
 
 ### Changed

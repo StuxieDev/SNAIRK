@@ -1,8 +1,10 @@
-// Every page on the site. Used by the router, the pre-renderer, sitemap.xml and the /sitemap/ page.
+// Every page on the site: the one list the router, the pre-renderer, sitemap.xml and the /sitemap/ page
+// all read, so they can't drift apart. A new page goes here (with a group) and in App.jsx's page map.
 export const routes = [
   {
     path: '/',
     page: 'home',
+    group: 'main',
     title: 'SNAIRK — Eight AIs. Zero useful answers. Infinite snairk.',
     description:
       'Eight AIs. Zero useful answers. Pick ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Meta AI, or SNAIRK (all of them at random) and get snairked.',
@@ -14,6 +16,7 @@ export const routes = [
   {
     path: '/legal/',
     page: 'legal',
+    group: 'legal',
     title: 'Boring Legal Stuff — SNAIRK',
     description: 'Privacy, terms, cookies, imprint, disclaimer and opt-out information for the SNAIRK parody site.',
     label: 'Boring Legal Stuff',
@@ -24,6 +27,7 @@ export const routes = [
   {
     path: '/legal/privacy/',
     page: 'privacy',
+    group: 'legal',
     title: 'Privacy Policy — SNAIRK',
     description: 'SNAIRK is a static parody site. It collects no personal data.',
     label: 'Privacy Policy',
@@ -34,6 +38,7 @@ export const routes = [
   {
     path: '/legal/terms/',
     page: 'terms',
+    group: 'legal',
     title: 'Terms and Ethics — SNAIRK',
     description: 'The rules for using SNAIRK, a satirical parody that is not affiliated with any AI company.',
     label: 'Terms and Ethics',
@@ -44,6 +49,7 @@ export const routes = [
   {
     path: '/legal/cookies/',
     page: 'cookies',
+    group: 'legal',
     title: 'Cookies Policy — SNAIRK',
     description: 'SNAIRK sets no cookies. It remembers three preferences in your browser and nothing else.',
     label: 'Cookies Policy',
@@ -54,6 +60,7 @@ export const routes = [
   {
     path: '/legal/imprint/',
     page: 'imprint',
+    group: 'legal',
     title: 'Imprint — SNAIRK',
     description: 'Who operates SNAIRK and how to reach them.',
     label: 'Imprint',
@@ -64,6 +71,7 @@ export const routes = [
   {
     path: '/legal/disclaimer/',
     page: 'disclaimer',
+    group: 'legal',
     title: 'Disclaimer — SNAIRK',
     description: 'SNAIRK is satire. It is not affiliated with OpenAI, Google, Anthropic, xAI, Microsoft, Perplexity or Meta.',
     label: 'Disclaimer',
@@ -74,6 +82,7 @@ export const routes = [
   {
     path: '/legal/opt-out/',
     page: 'opt-out',
+    group: 'legal',
     title: 'Opt-Out Preferences — SNAIRK',
     description: 'There is nothing to sell, so there is nothing to opt out of. How to clear what SNAIRK remembers locally.',
     label: 'Opt-Out Preferences',
@@ -84,6 +93,7 @@ export const routes = [
   {
     path: '/changelogs/',
     page: 'changelogs',
+    group: 'about',
     title: 'Changelogs — SNAIRK',
     description: 'What changed in each release of SNAIRK.',
     label: 'Changelogs',
@@ -94,6 +104,7 @@ export const routes = [
   {
     path: '/sitemap/',
     page: 'sitemap',
+    group: 'about',
     title: 'Sitemap — SNAIRK',
     description: 'Every page on SNAIRK.',
     label: 'Sitemap',
@@ -111,6 +122,15 @@ export const routes = [
     hidden: true,
   },
 ];
+
+// The groups the /sitemap/ page shows, in order. Every visible route names one of these.
+export const sitemapGroups = [
+  ['main', 'SNAIRK'],
+  ['about', 'About'],
+  ['legal', 'Boring Legal Stuff'],
+];
+
+export const sitemapPages = routes.filter((r) => !r.hidden);
 
 export const legalPages = routes.filter((r) => r.path.startsWith('/legal/') && r.path !== '/legal/');
 
