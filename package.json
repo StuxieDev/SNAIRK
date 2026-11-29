@@ -1,6 +1,6 @@
 {
   "name": "snairk",
-  "version": "26.11.2900",
+  "version": "26.11.2901",
   "private": true,
   "description": "SNAIRK: a satirical parody of snarky AI chat products. No real AI, no data collected.",
   "type": "module",

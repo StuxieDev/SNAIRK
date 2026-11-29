@@ -65,7 +65,7 @@ This project uses [Date Versioning](https://datevers.ing). To release:
 - **Work happens on `test`**, or on a feature branch off `test` that's merged back into it. Releases are made on `test` too; `commit.sh` / `commit.bat` refuse to run on `staging` or `main`.
 - **Going live:** push `test` with its tag, open a pull request into staging (`gh pr create --base staging --head test`), check staging once it's merged, then open one from staging into main (`gh pr create --base main --head staging`).
 - **Deploys:** only a merge into `main` deploys, to GitHub Pages (`.github/workflows/pages.yml`). There is no separate staging deployment; pull requests run the build (as a `test` copy) without deploying it.
-- **The exception:** `.github/workflows/update-models.yml` still commits its automatic AI-version releases straight to `main`. Merge `main` back into `test` (and `staging`) after one of those so the branches don't drift.
+- **Automatic AI-version releases follow the same path.** `.github/workflows/update-models.yml` commits and tags its releases on `test` as `github-actions[bot]`, pushes `test` with the new tag, and opens a `test` → `staging` pull request (or, if one is already open, comments the new release on it). It never pushes to `staging` or `main`, so an update only goes live once those pull requests are merged, like any other release. Pull `test` before working on it after one of those. If the repository's settings don't let GitHub Actions open pull requests (Settings → Actions → General → Workflow permissions), the workflow leaves a notice instead and the pull request is opened by hand.
 
 ## Deployment
 
