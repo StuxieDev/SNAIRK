@@ -6,6 +6,11 @@ All notable changes to SNAIRK are documented here. The format is based on
 
 Since v26.10.23 this project uses [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release date, with `-1`, `-2`… for later releases the same day); earlier releases used Semantic Versioning.
 
+## v26.11.29-2
+
+### Changed
+- AI-version updates now live on their own `models` branch, which holds nothing but `models.json`. `.github/workflows/update-models.yml` commits any change there and rebuilds the live site, and the site's build takes `models.json` from that branch, so a new model goes live without a release, a tag or a pull request. The bot never pushes to `test`, `staging` or `main` any more. The copy in `src/data/models.json` is the fallback when the branch can't be read
+
 ## v26.11.29-1
 
 ### Changed

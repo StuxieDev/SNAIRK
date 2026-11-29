@@ -1,13 +1,12 @@
 name: Update AI versions
 
 # Every day, check whether any AI has a newer flagship model (from OpenRouter's public model
-# list) and, if so, update src/data/models.json and release a new Date Version on test.
+# list) and, if so, update models.json on the `models` branch and rebuild the live site.
 # See scripts/update-models.mjs for how each AI's model is picked.
 #
-# Like every other release, it goes test -> staging -> main through pull requests: this workflow
-# commits and tags on test, pushes test with the tag, and opens a test -> staging pull request
-# (or comments on the one already open). It never pushes to staging or main, so an update only
-# goes live, and is only deployed, once those pull requests are merged.
+# The model list lives on its own branch, `models`, which holds nothing but models.json. The site's
+# build (pages.yml) takes models.json from there, so a new model goes live without a release or a
+# pull request. This workflow only ever pushes to `models`: it never touches test, staging or main.
 
 on:
   schedule:
@@ -15,8 +14,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write      # commit the update to test and tag the release
-  pull-requests: write # open the test -> staging pull request
+  contents: write # push the update to the models branch
+  actions: write  # start pages.yml to rebuild the live site
 
 concurrency:
   group: update-models
@@ -26,10 +25,14 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # The script comes from main; the model list from the models branch, checked out beside it.
       - uses: actions/checkout@v4
         with:
-          ref: test
-          fetch-depth: 0
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: models
+          path: models-branch
 
       - uses: actions/setup-node@v4
         with:
@@ -37,43 +40,32 @@ jobs:
 
       - name: Check for newer models
         id: models
-        run: node scripts/update-models.mjs --release
-
-      - name: Commit, tag and push the release to test
-        if: steps.models.outputs.changed == 'true'
-        env:
-          VERSION: ${{ steps.models.outputs.version }}
         run: |
           set -euo pipefail
+          cp models-branch/models.json src/data/models.json
+          node scripts/update-models.mjs
+          cp src/data/models.json models-branch/models.json
+
+      - name: Commit and push the models branch
+        id: push
+        working-directory: models-branch
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- models.json; then
+            echo "No model changed."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add src/data/models.json VERSION.md package.json package-lock.json CHANGELOG.md
-          git commit -m "Release v${VERSION}" -m "AI versions updated automatically. See CHANGELOG.md for details."
-          git tag -a "v${VERSION}" -m "SNAIRK v${VERSION}"
-          # Only ever test (and the new tag): staging and main change through pull requests alone.
-          git push --atomic origin HEAD:refs/heads/test "refs/tags/v${VERSION}"
+          git add models.json
+          git commit -m "Update the AI models" -m "$(git diff --cached -U0 -- models.json | grep '"label"' | sed 's/^/    /')"
+          git push origin HEAD:refs/heads/models
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
-      - name: Open the pull request into staging
-        if: steps.models.outputs.changed == 'true'
+      - name: Rebuild the live site
+        if: steps.push.outputs.pushed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ steps.models.outputs.version }}
-        # If the repository's settings don't let GitHub Actions create pull requests, this leaves a
-        # notice instead of failing: the release is on test either way, ready for a pull request by hand.
-        run: |
-          set -uo pipefail
-          # The new changelog entry, without its heading, is the pull request's description.
-          awk -v h="## v${VERSION}" '$0 == h { on = 1; next } on && /^## / { exit } on' CHANGELOG.md > "$RUNNER_TEMP/pr-body.md"
-          existing="$(gh pr list --base staging --head test --state open --json url --jq '.[0].url // empty' 2>/dev/null || true)"
-          if [ -n "$existing" ]; then
-            printf 'v%s, an automatic AI-version update, is now on test too.\n\n' "$VERSION" | cat - "$RUNNER_TEMP/pr-body.md" > "$RUNNER_TEMP/pr-comment.md"
-            if gh pr comment "$existing" --body-file "$RUNNER_TEMP/pr-comment.md"; then
-              echo "Added v${VERSION} to the open pull request: $existing"
-            else
-              echo "::notice title=Pull request not updated::v${VERSION} is on test and in $existing, but commenting on it failed."
-            fi
-          elif gh pr create --base staging --head test --title "v${VERSION}" --body-file "$RUNNER_TEMP/pr-body.md"; then
-            echo "Opened the test -> staging pull request for v${VERSION}."
-          else
-            echo "::notice title=No pull request opened::v${VERSION} is on test, but GitHub Actions can't open pull requests in this repository (Settings > Actions > General > Workflow permissions). Open it by hand: gh pr create --base staging --head test --title v${VERSION}"
-          fi
+        # Pushes made with GITHUB_TOKEN don't start other workflows, so the rebuild is started by hand.
+        run: gh workflow run pages.yml --ref main
