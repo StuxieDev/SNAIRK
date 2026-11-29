@@ -6,6 +6,11 @@ All notable changes to SNAIRK are documented here. The format is based on
 
 Since v26.10.23 this project uses [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release date, with `-1`, `-2`… for later releases the same day); earlier releases used Semantic Versioning.
 
+## v26.11.29-1
+
+### Changed
+- Automatic AI-version releases now go through `test` → `staging` → `main` like every other release: `.github/workflows/update-models.yml` checks out `test`, commits and tags the release there (same version and changelog logic as before) and pushes `test` with its tag, then opens a `test` → `staging` pull request, or comments the new release on the one already open. It never pushes to `staging` or `main` and no longer starts a deploy itself, so an update only goes live when those pull requests are merged. If the repository's settings don't let GitHub Actions open pull requests, it leaves a notice instead of failing. `CONTRIBUTING.md` no longer asks for `main` to be merged back after a bot release, and describes the new flow
+
 ## v26.11.29
 
 ### Added
