@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME, OG_IMAGE, TWITTER_HANDLE } from '../config.js';
+import { SITE_URL, SITE_NAME, OG_IMAGE, TWITTER_HANDLE, IS_LIVE } from '../config.js';
 import { discordEmbedHtml } from './discord.js';
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -7,7 +7,12 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 export function headHtml(route) {
   const url = SITE_URL + (route.path === '/404.html' ? '/' : route.path);
   const image = SITE_URL + OG_IMAGE;
-  const robots = route.hidden ? '<meta name="robots" content="noindex"/>\n    ' : '';
+  // Copies other than live are never indexed; on live only the hidden routes (404, redirect) are noindex.
+  const robots = !IS_LIVE
+    ? '<meta name="robots" content="noindex, nofollow"/>\n    '
+    : route.hidden
+      ? '<meta name="robots" content="noindex"/>\n    '
+      : '';
   const refresh = route.redirect ? `<meta http-equiv="refresh" content="0; url=${route.redirect}"/>\n    ` : '';
   const canonical = route.redirect ? SITE_URL + route.redirect : url;
   const discord = discordEmbedHtml(route);

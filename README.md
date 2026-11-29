@@ -24,8 +24,9 @@ A personal [StuxieDev](https://stuxie.dev) project.
 ## Local development
 
 ```
-./dev-server.sh                  # http://localhost:5173, dev mode on (shows the dev banner)
+./dev-server.sh                  # http://127.0.0.1:5173, dev mode on (shows the dev banner)
 ./dev-server.sh 3000 --no-dev-mode
+./dev-server.sh --lan            # also reachable from phones on your network; prints the URLs
 ```
 
 On Windows use `dev-server.bat`. The script runs `npm install` the first time. It sets `VITE_DEV_MODE=1`, which shows the dev banner; `?banner=soon,maintenance,site` previews the other banner variants (dev only). Plain `npm run dev` works too, without the banner.
@@ -35,6 +36,8 @@ On Windows use `dev-server.bat`. The script runs `npm install` the first time. I
 | `npm run dev` | Vite dev server |
 | `npm run build` | Client build, SSR build, then pre-render every route into `dist/` |
 | `npm run preview` | Serve `dist/` locally |
+| `node --test tests/` | Tests: Date Versioning, Discord previews, and the built site (sitemap, robots.txt and noindex per environment, icons) |
+| `bash tests/version.sh` | Checks `VERSION.md` against the changelog |
 
 ## Structure
 
@@ -42,13 +45,14 @@ On Windows use `dev-server.bat`. The script runs `npm install` the first time. I
 src/
   data/         replies (69 per AI), AIs, chat themes, features, pricing, FAQ, steps
   components/   Nav, Footer, ChatShell, Icon, SiteBanner, EasterEgg, DocPage
-  pages/        Home, Legal (hub + six pages), Changelogs, Sitemap / 404 / redirect
+  pages/        Home, Legal (hub + six pages), Changelogs, Sitemap (grouped cards) / 404 / redirect
   lib/          changelog parser, head tags, colour helpers
   styles/       app.css (recovered look), banner.css, extras.css
-  routes.js     every page, used by the router, sitemap and pre-renderer
-  config.js     site URL, copyright start year, dev mode, version
-scripts/        prerender.mjs (build), make-icons.mjs (one-off PNG generation)
-public/         og.png, favicons, brand logos, CNAME, .htaccess
+  routes.js     every page and its sitemap group: the one list the router, /sitemap/, sitemap.xml and pre-renderer read
+  config.js     site URL, environment (VITE_SITE_ENV), copyright start year, dev mode, version
+scripts/        prerender.mjs (build), make-icons.mjs (builds the whole icon set, run by hand)
+public/         og.png, icon set + site.webmanifest, brand logos, CNAME, .htaccess
+tests/          node --test suites and version.sh
 reference/      the original v1.0.7 build, kept for reference and never deployed
 docs/           notes on what was recovered from that build
 ```
@@ -56,10 +60,10 @@ docs/           notes on what was recovered from that build
 ## Deployment (GitHub Pages)
 
 1. In the repository settings, go to **Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main`. `.github/workflows/pages.yml` builds with Node and deploys `dist/`; pull requests only run the build.
+2. Merge into `main` (work goes `test` → `staging` → `main` through pull requests; see [CONTRIBUTING.md](CONTRIBUTING.md#branches-and-going-live)). `.github/workflows/pages.yml` builds with Node and deploys `dist/` as the live copy; pull requests only run the build. There is no staging deployment.
 3. Custom domain: the site URL lives in `src/config.js` (`SITE_URL`) and `public/CNAME` (currently `snairk.stuxie.dev`). Change both together if the domain changes. At your DNS provider, add a `CNAME` record for the subdomain pointing to `<owner>.github.io`, then set the custom domain in Pages settings and enable **Enforce HTTPS**.
 
-`dist/` contains a real `index.html` per route, `404.html`, `sitemap.xml` and `robots.txt`. `public/.htaccess` is only for Apache hosting; GitHub Pages ignores it.
+`dist/` contains a real `index.html` per route, `404.html`, `sitemap.xml` and `robots.txt`. Only the live build (`VITE_SITE_ENV=live`, set by the workflow for `main`) advertises the sitemap in `robots.txt`; any other build marks every page `noindex, nofollow`. `public/.htaccess` is only for Apache hosting; GitHub Pages ignores it.
 
 ## AI versions
 
