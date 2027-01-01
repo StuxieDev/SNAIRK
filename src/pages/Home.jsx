@@ -22,7 +22,7 @@ function Hero() {
       <h1 className="htitle">SNAIRK</h1>
       <p className="hsub">Eight AIs. Zero useful answers. Infinite snairk.</p>
       <p className="hdesc">
-        Pick which major AI disappoints you today — ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Meta AI — all at
+        Pick which major AI disappoints you today — ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Muse — all at
         their absolute worst, on demand.
       </p>
       <div className="hbtns">

@@ -113,7 +113,7 @@ export function Terms() {
       </p>
       <h2>Trademarks and affiliation</h2>
       <p>
-        ChatGPT, OpenAI, Claude, Anthropic, Gemini, Google, Grok, xAI, Copilot, Microsoft, Perplexity, Meta AI and Meta are
+        ChatGPT, OpenAI, Claude, Anthropic, Gemini, Google, Grok, xAI, Copilot, Microsoft, Perplexity, Muse and Meta are
         trademarks of their respective owners. SNAIRK uses their names and marks only to identify what is being parodied. It
         is not affiliated with or endorsed by any of them.
       </p>

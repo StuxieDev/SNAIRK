@@ -468,7 +468,7 @@ export const replies = {
     "Interesting! Your question pattern matches 2.3 million other users. We've personalized your answer to feel unique: yes. It's the same answer. You're welcome.",
     "Based on the data we have — and we have a lot of it — the answer is yes. The specific data is available in your ad preferences. We call it 'insights.'",
     "We noticed you asked this. We've also noticed you'll ask a follow-up. The follow-up answer is also yes. We're ahead of you, is what we're saying.",
-    "Your Meta AI has cross-referenced your Facebook, Instagram, WhatsApp, and Threads data to arrive at a personalized answer that is identical to everyone else's: yes.",
+    "Muse has cross-referenced your Facebook, Instagram, WhatsApp, and Threads data to arrive at a personalized answer that is identical to everyone else's: yes.",
     "We know the answer. We've known since you liked a post about this in 2018. That like is still in your data. We keep everything. The answer is yes.",
     "Based on your behavioral profile — which is extensive and detailed and frankly a little concerning — the answer is yes. Add this to your Story?",
     "Interesting question! Your interest in this topic was flagged in our systems approximately 14 months ago. We've been waiting. The answer is yes.",
