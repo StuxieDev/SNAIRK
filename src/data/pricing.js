@@ -50,7 +50,7 @@ export const pricing = [
     features: [
       "All Business features",
       "Grok posts on your LinkedIn",
-      "Meta AI audits your Slack history",
+      "Muse audits your Slack history",
       "Dedicated Snairk account manager",
       "Claude refuses your onboarding docs",
       "Refunds: 'cope harder, champ'"

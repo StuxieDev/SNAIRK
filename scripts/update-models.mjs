@@ -28,7 +28,7 @@ const RULES = {
   perplexity: { match: /^perplexity\/sonar(-\d+(\.\d+)?)?-pro$/, label: (name) => name.replace(/^Perplexity:\s*/, '') },
   meta: { match: /^meta\/muse-spark-\d+(\.\d+)*$/, label: (name) => name.replace(/^Meta:\s*/, '') },
 };
-const NAMES = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', grok: 'Grok', copilot: 'Copilot', perplexity: 'Perplexity', meta: 'Meta AI' };
+const NAMES = { chatgpt: 'ChatGPT', claude: 'Claude', gemini: 'Gemini', grok: 'Grok', copilot: 'Copilot', perplexity: 'Perplexity', meta: 'Muse' };
 
 function output(key, value) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
