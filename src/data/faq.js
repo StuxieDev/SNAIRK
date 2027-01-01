@@ -44,7 +44,7 @@ export const faq = [
     a: "Because the citation is the point. The answer is secondary. Perplexity's core value proposition is that it found [1][2][3] and you didn't. Whether those sources are readable is between you and your Pro subscription."
   },
   {
-    q: "Is Meta AI actually reading my data?",
-    a: "SNAIRK doesn't have access to your data. Whether Meta AI does is a separate and considerably more alarming conversation. We'd recommend reading their Terms of Service, but they're 47 pages long and Meta AI will summarise them for you, which is the problem."
+    q: "Is Muse actually reading my data?",
+    a: "SNAIRK doesn't have access to your data. Whether Muse does is a separate and considerably more alarming conversation. We'd recommend reading their Terms of Service, but they're 47 pages long and Muse will summarise them for you, which is the problem."
   }
 ];

@@ -6,6 +6,12 @@ All notable changes to SNAIRK are documented here. The format is based on
 
 Since v26.10.23 this project uses [Date Versioning](https://datevers.ing) (`YY.MM.DD`, the UTC release date, with `-1`, `-2`… for later releases the same day); earlier releases used Semantic Versioning.
 
+## v27.01.01
+
+### Changed
+- Meta AI is now Muse: the chooser card, chat screen, FAQ, pricing, home page, legal trademark list, page description, README and the model-update script all say Muse, and the company still shows as Meta. The internal id stays `meta`, so anyone who had it picked keeps it
+- Muse's brand mark is its new "M" icon (from Meta's public-domain icon on Wikimedia Commons) in place of the Meta infinity mark, and its accent colour is the icon's blue, `#0064e0`, in place of Meta's old `#0866ff`
+
 ## v26.11.29-2
 
 ### Changed

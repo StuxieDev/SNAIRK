@@ -7,7 +7,7 @@ export const routes = [
     group: 'main',
     title: 'SNAIRK — Eight AIs. Zero useful answers. Infinite snairk.',
     description:
-      'Eight AIs. Zero useful answers. Pick ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Meta AI, or SNAIRK (all of them at random) and get snairked.',
+      'Eight AIs. Zero useful answers. Pick ChatGPT, Claude, Gemini, Grok, Copilot, Perplexity, Muse, or SNAIRK (all of them at random) and get snairked.',
     label: 'Home',
     blurb: 'Pick an AI and get snairked.',
     changefreq: 'monthly',
